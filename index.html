@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>All Games App</title>
+
+<style>
+body{
+  font-family: Arial;
+  background:#f2f2f2;
+  text-align:center;
+}
+.hidden{display:none;}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:15px;
+  padding:20px;
+}
+.card{
+  background:#fff;
+  padding:25px;
+  border-radius:15px;
+  font-weight:bold;
+  box-shadow:0 4px 8px rgba(0,0,0,0.2);
+}
+button{
+  padding:10px 15px;
+  margin:5px;
+  border-radius:10px;
+}
+</style>
+</head>
+
+<body>
+
+<h2>Coins: <span id="coins"></span></h2>
+
+<!-- HOME -->
+<div id="home">
+  <h3>Select Game</h3>
+  <div class="grid">
+    <div class="card" onclick="openGame('abc')">ABC Game</div>
+    <div class="card" onclick="openGame('number')">Number Game</div>
+    <div class="card" onclick="openGame('color')">Color Game</div>
+  </div>
+</div>
+
+<!-- ABC GAME -->
+<div id="abc" class="hidden">
+  <h3>A _ C</h3>
+  <button onclick="checkABC('B')">B</button>
+  <button onclick="checkABC('D')">D</button><br>
+  <button onclick="skip()">Skip (40)</button><br><br>
+  <button onclick="goHome()">Back</button>
+</div>
+
+<!-- NUMBER GAME -->
+<div id="number" class="hidden">
+  <h3>5 + 5 = ?</h3>
+  <button onclick="checkNum(10)">10</button>
+  <button onclick="checkNum(8)">8</button><br><br>
+  <button onclick="goHome()">Back</button>
+</div>
+
+<!-- COLOR GAME -->
+<div id="color" class="hidden">
+  <h3>Tap RED Color</h3>
+  <button style="background:red" onclick="correct()">RED</button>
+  <button style="background:blue" onclick="wrong()">BLUE</button><br><br>
+  <button onclick="goHome()">Back</button>
+</div>
+
+<script>
+// COINS
+let coins = localStorage.getItem("coins");
+if(coins == null){
+  coins = 50;
+  localStorage.setItem("coins", coins);
+}
+updateCoins();
+
+function updateCoins(){
+  document.getElementById("coins").innerText = coins;
+  localStorage.setItem("coins", coins);
+}
+
+// NAVIGATION
+function openGame(id){
+  document.getElementById("home").classList.add("hidden");
+  document.getElementById(id).classList.remove("hidden");
+}
+function goHome(){
+  document.querySelectorAll(".hidden").forEach(e=>e.classList.add("hidden"));
+  document.getElementById("home").classList.remove("hidden");
+}
+
+// ABC GAME
+function checkABC(a){
+  if(a=="B"){ alert("Correct"); coins+=10; }
+  else{ alert("Wrong"); }
+  updateCoins();
+}
+
+// NUMBER GAME
+function checkNum(v){
+  if(v==10){ alert("Correct"); coins+=10; }
+  else{ alert("Wrong"); }
+  updateCoins();
+}
+
+// COLOR GAME
+function correct(){
+  alert("Correct");
+  coins+=10;
+  updateCoins();
+}
+function wrong(){
+  alert("Wrong");
+}
+
+// SKIP
+function skip(){
+  if(coins>=40){
+    coins-=40;
+    alert("Skipped");
+    updateCoins();
+  }else{
+    alert("Not enough coins");
+  }
+}
+</script>
+
+</body>
+</html>
